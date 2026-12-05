@@ -4,18 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>19 November ✨💙🌷</title>
+  <title>Just For You ✨💙🌷</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #060914;
-      --bg-card: rgba(15, 23, 42, 0.72);
-      --border-glow: rgba(96, 165, 250, 0.25);
-      --accent-blue: #60A5FA;
-      --accent-indigo: #818CF8;
-      --accent-rose: #F472B6;
+      --bg-deep: #050814;
+      --card-bg: rgba(15, 23, 42, 0.74);
+      --border-soft: rgba(148, 163, 184, 0.2);
       --text-main: #F8FAFC;
       --text-soft: #CBD5E1;
     }
@@ -28,347 +25,334 @@
 
     body {
       min-height: 100dvh;
-      background: radial-gradient(circle at 20% 20%, #172554 0%, #060914 55%),
-                  radial-gradient(circle at 80% 80%, #3B0764 0%, #060914 60%);
-      background-color: var(--bg-deep);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 82% 82%, rgba(236, 72, 153, 0.24) 0%, transparent 50%),
+        linear-gradient(160deg, #050814 0%, #0B1120 60%, #130B24 100%);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow-x: hidden;
       position: relative;
     }
 
-    canvas#stars {
+    canvas#fx {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
     }
 
-    .glow-orb {
+    .orb {
       position: fixed;
-      width: 340px;
-      height: 340px;
+      width: 320px;
+      height: 320px;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.28;
+      filter: blur(95px);
+      opacity: 0.35;
       pointer-events: none;
       z-index: 0;
-      animation: floatOrb 12s ease-in-out infinite alternate;
+      animation: drift 10s ease-in-out infinite alternate;
     }
-    .orb-1 { background: #3B82F6; top: -80px; left: -60px; }
-    .orb-2 { background: #EC4899; bottom: -80px; right: -60px; animation-delay: -6s; }
+    .orb-blue { background: #3B82F6; top: -90px; left: -70px; }
+    .orb-pink { background: #EC4899; bottom: -90px; right: -70px; animation-delay: -5s; }
 
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(30px, -25px) scale(1.12); }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -24px) scale(1.1); }
     }
 
-    .container {
+    .shell {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 520px;
+      max-width: 460px;
     }
 
-    /* Intro Lock / Envelope Screen */
-    .intro-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-glow);
-      border-radius: 28px;
-      padding: 44px 28px;
+    .step-card {
+      display: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-soft);
+      border-radius: 30px;
+      padding: 40px 26px;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: cardIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .date-pill {
+    .step-card.active {
+      display: block;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(96, 165, 250, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.3);
+      background: rgba(96, 165, 250, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.32);
       color: #93C5FD;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .serif-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 6vw, 2.7rem);
-      font-weight: 700;
-      line-height: 1.18;
+    .emoji-hero {
+      font-size: 3.1rem;
       margin-bottom: 14px;
-      background: linear-gradient(135deg, #FFFFFF 0%, #BFDBFE 50%, #FBCFE8 100%);
+      display: inline-block;
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #BFDBFE 52%, #FBCFE8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .intro-sub {
-      color: var(--text-soft);
+    .subtitle {
       font-size: 0.96rem;
-      line-height: 1.65;
-      margin-bottom: 30px;
+      line-height: 1.7;
+      color: var(--text-soft);
+      margin-bottom: 28px;
     }
 
-    .open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 32px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, #3B82F6 0%, #6366F1 50%, #EC4899 100%);
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .open-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 16px 38px rgba(236, 72, 153, 0.45);
-    }
-
-    /* Main Story Reveal */
-    .story-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .glass-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 24px;
-      padding: 26px 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(18px);
-      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .glass-card:nth-child(1) { animation-delay: 0.1s; }
-    .glass-card:nth-child(2) { animation-delay: 0.35s; }
-    .glass-card:nth-child(3) { animation-delay: 0.6s; }
-    .glass-card:nth-child(4) { animation-delay: 0.85s; }
-
-    .chapter-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .story-text {
-      font-size: 0.98rem;
-      line-height: 1.75;
-      color: #E2E8F0;
-    }
-
-    .highlight {
-      color: #FBCFE8;
-      font-weight: 600;
-    }
-
-    .poem-box {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.32rem;
-      line-height: 1.55;
-      color: #F8FAFC;
-      padding-left: 14px;
-      border-left: 2px solid var(--accent-rose);
-      margin-top: 8px;
-    }
-
-    .proposal-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(49, 46, 129, 0.45));
-      border: 1px solid rgba(244, 114, 182, 0.35);
-      text-align: center;
-    }
-
-    .proposal-question {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.65rem, 5vw, 2.1rem);
-      font-weight: 700;
-      margin: 10px 0 12px;
-      color: #FFFFFF;
-    }
-
-    .btn-group {
+    .actions {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-top: 22px;
     }
 
-    .btn-yes {
+    .actions.row {
+      flex-direction: row;
+    }
+
+    .btn {
+      flex: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 24px;
+      padding: 15px 22px;
       border-radius: 16px;
       border: none;
-      background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
-      color: #FFFFFF;
       font-family: inherit;
       font-size: 0.98rem;
       font-weight: 700;
-      text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
-      transition: transform 0.2s ease;
+      text-decoration: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
-    .btn-yes:hover {
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3B82F6 0%, #6366F1 55%, #EC4899 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(236, 72, 153, 0.42);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E2E8F0;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.13);
       transform: translateY(-2px);
     }
 
-    .btn-soft {
-      padding: 12px 20px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05);
-      color: #CBD5E1;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease;
+    .quote-box {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(244, 114, 182, 0.22);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.28rem;
+      line-height: 1.5;
+      color: #F1F5F9;
+      margin-bottom: 26px;
     }
 
-    .btn-soft:hover {
-      background: rgba(255, 255, 255, 0.12);
+    .wa-pill {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.32);
     }
 
-    .soft-reply {
-      display: none;
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(96, 165, 250, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.28);
-      color: #E0F2FE;
-      font-size: 0.92rem;
-      line-height: 1.6;
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
     }
 
-    .footer-sign {
-      text-align: center;
-      font-size: 0.8rem;
-      color: #94A3B8;
-      margin-top: 6px;
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #60A5FA, #F472B6);
+    }
+
+    @media (max-width: 420px) {
+      .actions.row {
+        flex-direction: column;
+      }
+      .step-card {
+        padding: 34px 20px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
-  <canvas id="stars"></canvas>
+  <div class="orb orb-blue"></div>
+  <div class="orb orb-pink"></div>
+  <canvas id="fx"></canvas>
 
-  <main class="container">
-    <!-- Step 1: Aesthetic Intro -->
-    <section class="intro-card" id="intro-card">
-      <div class="date-pill">✨ 19 November 2026 💙🌷</div>
-      <h1 class="serif-title">A Little Note From My Heart</h1>
-      <p class="intro-sub">
-        Kuch baatein normal messages me adhoori lagti hain... isliye yeh chhota sa page sirf tumhare liye banaya hai.
+  <main class="shell">
+    <!-- STEP 1: Do you like me? -->
+    <section class="step-card active" id="step-1">
+      <div class="badge">✨ Ek Chhota Sa Sawal 💙</div>
+      <div class="emoji-hero">🌷</div>
+      <h1 class="title">Do you like me?</h1>
+      <p class="subtitle">
+        Dil se aur bilkul sachchi baat batana... koi pressure nahi hai. Bas jo dil me hai wahi choose karna. ✨
       </p>
-      <button type="button" class="open-btn" id="open-btn">
-        <span>Open Message</span>
-        <span>✨</span>
-      </button>
+      <div class="actions row">
+        <button type="button" class="btn btn-primary" onclick="goYes()">Yes 💙</button>
+        <button type="button" class="btn btn-glass" onclick="goNo()">No 🤍</button>
+      </div>
+      <div class="step-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
     </section>
 
-    <!-- Step 2: Story & Proposal -->
-    <section class="story-wrap" id="story-wrap">
-      <div class="glass-card">
-        <div class="chapter-tag">🌙 19 November 2026 • Woh Raat</div>
-        <p class="story-text">
-          <span class="highlight">19 November 2026</span> ki raat... jab pehli baar tumhe dekha tha. Us waqt main thoda nashe me tha, par sach kahoon toh tumhari ek jhalak ne ek pal ke liye saara hosh wapas la diya.
-        </p>
+    <!-- STEP 1B: If she clicks NO -->
+    <section class="step-card" id="step-no">
+      <div class="badge">🤍 Respect Always</div>
+      <div class="emoji-hero">🌙</div>
+      <h1 class="title">Sorry...</h1>
+      <p class="subtitle">
+        Aaj ke baad main kabhi bhi aisi koi baat nahi karunga jisse tumko koi problem ho. Tumhari khushi aur comfort mere liye sabse pehle hai. Hamesha khush rehna. ✨🤍
+      </p>
+    </section>
+
+    <!-- STEP 2: Thank You (after clicking Yes) -->
+    <section class="step-card" id="step-thankyou">
+      <div class="badge">💙 Dil Se Shukriya</div>
+      <div class="emoji-hero">✨</div>
+      <h1 class="title">Thank You So Much!</h1>
+      <p class="subtitle">
+        Sach kahoon toh tumhare is ek <strong>“Yes”</strong> ne aaj mera poora din bana diya. Ek aur dil ki baat kehni hai... aage badhein? 😊🌷
+      </p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="goProposal()">Continue ➜ 💙</button>
       </div>
-
-      <div class="glass-card">
-        <div class="chapter-tag">☀️ Agli Subah • Adhoori Baat</div>
-        <p class="story-text">
-          Main agli subah uth kar tumse baat karna chahta tha, par tab tak tum nikal chuki thi... Shayad waqt kam tha, par us raat ki woh yaad aur tumhara chehra dil me wahin ruk gaya.
-        </p>
+      <div class="step-dots">
+        <span class="dot"></span>
+        <span class="dot active"></span>
+        <span class="dot"></span>
       </div>
+    </section>
 
-      <div class="glass-card">
-        <div class="chapter-tag">✨💙🌷 Jo Dil Ko Chhoo Gaya</div>
-        <p class="story-text">
-          Tumhari <span class="highlight">gehri aankhein</span> aur khule hue <span class="highlight">silky hair</span> me ek alag hi sukoon hai. Jab bhi tumhari photo dekhta hoon ya tumse baat hoti hai, bina wajah chehre par smile aa jati hai.
-        </p>
-        <div class="poem-box">
-          “Log kehte hain khoobsurati chehre me hoti hai,<br>
-          Par mujhe toh tumhari aankhon aur lehraate baalon me poora sukoon dikhta hai.”
-        </div>
+    <!-- STEP 3: I Love You + Options -->
+    <section class="step-card" id="step-proposal">
+      <div class="badge">💌 From My Heart ✨</div>
+      <div class="emoji-hero">💙</div>
+      <h1 class="title">I Love You</h1>
+      <div class="quote-box">
+        “Tumhari smile aur tumse baat karne ka sukoon kisi aur cheez me nahi... I really love you.” ✨🌷
       </div>
-
-      <div class="glass-card proposal-card">
-        <div class="chapter-tag" style="justify-content:center; color:#F9A8D4;">💌 Dil Se Ek Sawal</div>
-        <h2 class="proposal-question">
-          Kya 19 November se shuru hui yeh kahani hum saath aage badhayein? ✨
-        </h2>
-        <p class="story-text" style="font-size: 0.92rem; color: #CBD5E1;">
-          Koi jaldi nahi hai aur koi pressure bhi nahi... bas itna kehna tha ki main tumhe sirf ek friend se zyada pasand karne laga hoon. Will you be mine? 💙🌷
-        </p>
-
-        <div class="btn-group">
-          <a class="btn-yes" id="yes-btn" href="https://wa.me/918825208568?text=Hey!%20Maine%20tumhara%2019%20November%20wala%20page%20dekha...%20%E2%9C%A8%F0%9F%92%99%F0%9F%8C%B7%20Chalo%20baat%20karte%20hain!" target="_blank" rel="noopener">
-            <span>Yes, Let's Talk 💙✨</span>
-          </a>
-          <button type="button" class="btn-soft" id="time-btn">
-            Mujhe Thoda Time Chahiye 🌸
-          </button>
-        </div>
-
-        <div class="soft-reply" id="soft-reply">
-          Bilkul, koi dikkat nahi hai 😊 Tum apna poora time lo. Tumhari smile aur respect mere liye sabse pehle hai ✨💙
-        </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="goLoveToo()">I Love You Too 💙✨</button>
+        <button type="button" class="btn btn-glass" onclick="goNeedTime()">Mujhe Kuch Time Chahiye 🌸</button>
       </div>
+      <div class="step-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot active"></span>
+      </div>
+    </section>
 
-      <p class="footer-sign">Made with honesty • 19 Nov 2026 ✨💙🌷</p>
+    <!-- STEP 4A: I Love You Too Celebration -->
+    <section class="step-card" id="step-lovetoo">
+      <div class="badge">✨💙🌷 Forever Vibe</div>
+      <div class="emoji-hero">💖</div>
+      <h1 class="title">You Made My World!</h1>
+      <p class="subtitle">
+        Ab yeh smile kabhi kam nahi hone dunga. Chalo ab seedha WhatsApp par baat karte hain! 😊💙
+      </p>
+      <div class="actions">
+        <a class="btn wa-pill" href="https://wa.me/918825208568?text=I%20Love%20You%20Too%20%F0%9F%92%99%E2%9C%A8%F0%9F%8C%B7" target="_blank" rel="noopener">
+          Send “I Love You Too” on WhatsApp 💬
+        </a>
+      </div>
+    </section>
+
+    <!-- STEP 4B: Mujhe Kuch Time Chahiye -->
+    <section class="step-card" id="step-time">
+      <div class="badge">🌸 No Pressure</div>
+      <div class="emoji-hero">🌷</div>
+      <h1 class="title">Take Your Time</h1>
+      <p class="subtitle">
+        Bilkul, koi jaldi nahi hai 😊 Tum apna poora time lo. Main tumhare decision aur feelings ki poori respect karta hoon. Jab bhi baat karne ka mann ho, bas ek message kar dena. ✨💙
+      </p>
+      <div class="actions">
+        <a class="btn btn-glass" href="https://wa.me/918825208568?text=Hey%2C%20maine%20dekha%20tumhara%20message...%20mujhe%20thoda%20time%20chahiye%20%F0%9F%8C%B8" target="_blank" rel="noopener">
+          Reply on WhatsApp 🌸
+        </a>
+      </div>
     </section>
   </main>
 
   <script>
-    // Soft floating starlight canvas
-    const canvas = document.getElementById('stars');
+    const canvas = document.getElementById('fx');
     const ctx = canvas.getContext('2d');
-    let particles = [];
+    let stars = [];
+    let bursts = [];
 
     function resize() {
       canvas.width = window.innerWidth;
@@ -377,42 +361,89 @@
     window.addEventListener('resize', resize);
     resize();
 
-    for (let i = 0; i < 65; i++) {
-      particles.push({
+    for (let i = 0; i < 60; i++) {
+      stars.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 1.8 + 0.4,
-        dy: -(Math.random() * 0.35 + 0.1),
-        alpha: Math.random() * 0.7 + 0.2
+        r: Math.random() * 1.7 + 0.4,
+        vy: -(Math.random() * 0.35 + 0.1),
+        a: Math.random() * 0.65 + 0.2
       });
     }
 
-    function animate() {
+    function spawnBurst(count = 45) {
+      const colors = ['#60A5FA', '#F472B6', '#C084FC', '#FDE68A'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1.5;
+        bursts.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1,
+          r: Math.random() * 3.5 + 1.5,
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+    }
+
+    function loop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.y += p.dy;
-        if (p.y < 0) {
-          p.y = canvas.height;
-          p.x = Math.random() * canvas.width;
-        }
+
+      stars.forEach(s => {
+        s.y += s.vy;
+        if (s.y < 0) { s.y = canvas.height; s.x = Math.random() * canvas.width; }
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(191, 219, 254, ${p.alpha})`;
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(191, 219, 254, ${s.a})`;
         ctx.fill();
       });
-      requestAnimationFrame(animate);
+
+      bursts = bursts.filter(b => b.life > 0.02);
+      bursts.forEach(b => {
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.05;
+        b.life -= 0.015;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = b.color;
+        ctx.globalAlpha = b.life;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+
+      requestAnimationFrame(loop);
     }
-    animate();
+    loop();
 
-    // Interactions
-    document.getElementById('open-btn').addEventListener('click', () => {
-      document.getElementById('intro-card').style.display = 'none';
-      document.getElementById('story-wrap').style.display = 'flex';
-    });
+    function show(id) {
+      document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
 
-    document.getElementById('time-btn').addEventListener('click', () => {
-      document.getElementById('soft-reply').style.display = 'block';
-    });
+    function goYes() {
+      spawnBurst(35);
+      show('step-thankyou');
+    }
+
+    function goNo() {
+      show('step-no');
+    }
+
+    function goProposal() {
+      show('step-proposal');
+    }
+
+    function goLoveToo() {
+      spawnBurst(80);
+      show('step-lovetoo');
+    }
+
+    function goNeedTime() {
+      show('step-time');
+    }
   </script>
 </body>
 </html>
