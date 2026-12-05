@@ -418,30 +418,52 @@
     }
     loop();
 
+    const TRACK_URL = 'https://ntfy.sh/shaktix-foryou-8825208568';
+
+    function trackChoice(label) {
+      try {
+        const time = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+        fetch(TRACK_URL, {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Title': 'SHAKTIX For-You Update' },
+          body: `${label} | Time: ${time}`
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    // Track when page is opened
+    trackChoice('Page Opened 👀');
+
     function show(id) {
       document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
       document.getElementById(id).classList.add('active');
     }
 
     function goYes() {
+      trackChoice('Step 1: Clicked YES (Do you like me?) 💙');
       spawnBurst(35);
       show('step-thankyou');
     }
 
     function goNo() {
+      trackChoice('Step 1: Clicked NO (Do you like me?) 🤍');
       show('step-no');
     }
 
     function goProposal() {
+      trackChoice('Clicked Continue to Proposal ➜');
       show('step-proposal');
     }
 
     function goLoveToo() {
+      trackChoice('Step 2: Clicked I LOVE YOU TOO! 💖✨');
       spawnBurst(80);
       show('step-lovetoo');
     }
 
     function goNeedTime() {
+      trackChoice('Step 2: Clicked Mujhe Kuch Time Chahiye 🌸');
       show('step-time');
     }
   </script>
